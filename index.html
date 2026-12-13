@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibin Sabu | Cloud and DevOps Engineer</title>
+<meta name="description" content="Bibin Sabu, Cloud and DevOps Engineer with 14 years of experience in GCP, Terraform, Kubernetes, CI/CD, HashiCorp Vault and Gemini Enterprise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7F9; --surface:#FFFFFF; --ink:#0F1B2A; --muted:#4E5D6C; --line:#D5DDE5; --accent:#0B7A65; --accent2:#2A5BD7; --accent-ink:#FFFFFF;
+  --head:"Space Grotesk","Helvetica Neue",Arial,sans-serif; --body:"Inter","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#0B1420;--surface:#122030;--ink:#E6EDF3;--muted:#9AABBB;--line:#24364A;--accent:#3DDC97;--accent2:#7AA7FF;--accent-ink:#0B1420}
+}
+:root[data-theme="dark"]{--bg:#0B1420;--surface:#122030;--ink:#E6EDF3;--muted:#9AABBB;--line:#24364A;--accent:#3DDC97;--accent2:#7AA7FF;--accent-ink:#0B1420}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);overflow-x:hidden}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1}
+
+/* ambient background grid */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.35;mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%)}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;font-family:var(--mono);font-size:.9rem}
+header.top .logo{font-family:var(--head);font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+header.top nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;transition:color .2s}
+header.top nav a:hover{color:var(--accent)}
+
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding:3.5rem 0 4.5rem}
+@media (max-width:52rem){.hero{grid-template-columns:1fr;gap:2.5rem}}
+.hello{font-family:var(--mono);color:var(--accent);font-size:.95rem;margin:0 0 .75rem}
+h1{font:700 clamp(2.8rem,8vw,5.4rem)/1 var(--head);letter-spacing:-0.035em;margin:0 0 1rem}
+.typed{font:500 clamp(1.15rem,2.7vw,1.5rem)/1.4 var(--head);color:var(--accent2);margin:0 0 1.25rem;min-height:2.1em}
+.typed::after{content:"|";margin-left:.15rem;color:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.summary{color:var(--muted);max-width:38rem;margin:0 0 1.75rem}
+.cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.2rem;border-radius:.5rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);box-shadow:none}
+
+/* stat tiles with counters */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.1rem .9rem;text-align:left;transition:transform .25s,border-color .25s}
+.stat:hover{transform:translateY(-3px);border-color:var(--accent)}
+.stat .ico{color:var(--accent);margin-bottom:.5rem}
+.stat b{display:block;font:700 2rem/1 var(--head);letter-spacing:-0.02em}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+section{padding:4rem 0;border-top:1px solid var(--line)}
+.kicker{font-family:var(--mono);color:var(--accent);font-size:.9rem;margin:0 0 .4rem}
+h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;margin:0 0 2.25rem}
+
+/* timeline */
+.timeline{position:relative;padding-left:2.25rem}
+.timeline::before{content:"";position:absolute;left:.5rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--accent),var(--accent2) 60%,var(--line));transform-origin:top;transform:scaleY(var(--prog,0));transition:transform 1.2s ease}
+.job{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.5rem 1.6rem;margin-bottom:1.25rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.job:hover{transform:translateX(4px);border-color:var(--accent);box-shadow:0 12px 30px -18px var(--accent)}
+.job::before{content:"";position:absolute;left:-2.2rem;top:1.75rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job.current::before{background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--accent)}
+.job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:baseline}
+.job h3{font:700 1.25rem/1.3 var(--head);margin:0;display:flex;align-items:center;gap:.5rem}
+.job h3 .ico{color:var(--accent2)}
+.co{color:var(--accent);font-weight:600;margin:.15rem 0 .8rem}
+.when{font-family:var(--mono);font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .65rem}
+.job ul{margin:0;padding-left:1.1rem;color:var(--muted)}
+.job li{margin:.4rem 0}
+.job li::marker{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.tags span{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.18rem .65rem;color:var(--muted);transition:border-color .2s,color .2s}
+.job:hover .tags span{border-color:var(--accent2);color:var(--ink)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.3rem;transition:transform .25s,border-color .25s}
+.skill:hover{transform:translateY(-4px);border-color:var(--accent2)}
+.skill .ico-wrap{width:2.6rem;height:2.6rem;border-radius:.6rem;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);margin-bottom:.9rem}
+.skill h3{font:600 1.05rem/1.3 var(--head);margin:0 0 .5rem}
+.skill p{margin:0;color:var(--muted);font-size:.93rem}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:.9rem;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+
+/* certifications */
+.cert-group h3{font:600 1rem/1.3 var(--head);color:var(--muted);text-transform:none;margin:2rem 0 1rem;display:flex;align-items:center;gap:.5rem}
+.cert-group h3:first-child{margin-top:0}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
+.cert{display:flex;gap:.9rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.05rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cert:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px -20px var(--accent)}
+.badge{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;color:#fff}
+.badge svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b-gcp{background:linear-gradient(135deg,#4285F4,#34A853)}
+.b-hc{background:linear-gradient(135deg,#7B3FE4,#000000cc)}
+.b-claude{background:linear-gradient(135deg,#D97757,#B45A3C)}
+.b-gem{background:linear-gradient(135deg,#8E6CFF,#1A73E8)}
+.cert strong{display:block;font-weight:600;line-height:1.35}
+.cert small{color:var(--muted);font-family:var(--mono);font-size:.78rem}
+
+/* education */
+.edu{display:flex;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.2rem 1.4rem;max-width:42rem}
+.edu .ico{color:var(--accent);width:2rem;height:2rem}
+
+/* contact */
+.contact{text-align:left}
+.contact .mail{font:700 clamp(1.4rem,4vw,2.3rem)/1.2 var(--head);color:var(--ink);text-decoration:none;border-bottom:3px solid var(--accent);transition:color .2s}
+.contact .mail:hover{color:var(--accent)}
+.contact p{color:var(--muted);max-width:40rem}
+.links{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.5rem}
+
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* hero: network canvas, portrait, resume button */
+.hero > *{position:relative;z-index:1}
+#net{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%)}
+[hidden]{display:none !important}
+.btn.small{padding:.45rem .9rem;font-size:.9rem}
+header.top .btn{margin-left:.5rem}
+.portrait-wrap{display:flex;justify-content:center;margin-bottom:1.5rem}
+.portrait{position:relative;isolation:isolate;width:min(14rem,70vw);aspect-ratio:431/600;border-radius:1.25rem;transition:transform .35s ease;will-change:transform}
+.portrait::before{content:"";position:absolute;inset:-5px;border-radius:1.4rem;z-index:-1;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));animation:spin 9s linear infinite}
+.portrait img{position:relative;width:100%;height:100%;object-fit:cover;border-radius:1.25rem;display:block;background:var(--surface);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.portrait::after{content:"";position:absolute;right:12px;bottom:12px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 12px var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+
+/* scroll reveal: only hidden when JS is running */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .typed::after{animation:none}
+  .portrait::before,.portrait img{animation:none}
+  #net{display:none}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .timeline::before,.bar i{transition:none}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6.5 7.5 11 16.5M17.5 7.5 13 16.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#top"><svg class="ico" style="color:var(--accent)"><use href="#i-cloud"/></svg>bibin.sabu</a>
+    <nav aria-label="Sections">
+      <a href="#experience">experience</a>
+      <a href="#skills">skills</a>
+      <a href="#certifications">certifications</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <a class="btn ghost small resume" href="assets/Bibin_Sabu_Resume.pdf" download>Download resume</a>
+  </header>
+
+  <div class="hero" id="top">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div>
+      <p class="hello">&gt; hello, world. I am</p>
+      <h1>Bibin Sabu</h1>
+      <p class="typed" id="typed" aria-live="polite">GCP Cloud Platform Engineer</p>
+      <p class="summary">14 years building and running cloud infrastructure for enterprise clients. I design landing zones, write Terraform for repeatable environments, run GKE workloads, and automate delivery. I use AI developer tools to ship infrastructure faster and troubleshoot sooner.</p>
+      <div class="cta-row">
+        <a class="btn" href="mailto:bibinsabu@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Get in touch</a>
+        <a class="btn ghost" href="https://in.linkedin.com/in/bibin-sabu" rel="noopener"><svg class="ico"><use href="#i-link"/></svg>LinkedIn</a>
+        <a class="btn ghost resume" href="assets/Bibin_Sabu_Resume.pdf" download><svg class="ico"><use href="#i-arrow"/></svg>Download resume</a>
+      </div>
+    </div>
+    <div>
+    <div class="portrait-wrap"><div class="portrait"><img src="assets/headshot.jpg" alt="Bibin Sabu, GCP Cloud Platform Engineer" width="431" height="600"></div></div>
+    <div class="stats">
+      <div class="stat"><svg class="ico"><use href="#i-chart"/></svg><b data-count="14">0</b><span>years in cloud and DevOps</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-cap"/></svg><b data-count="10">0</b><span>certifications</span></div>
+      <div class="stat"><svg class="ico"><use href="#i-cloud"/></svg><b data-count="2">0</b><span>cloud platforms: GCP and AWS</span></div>
+    </div>
+    </div>
+  </div>
+
+  <section id="experience">
+    <p class="kicker reveal">// 01 experience</p>
+    <h2 class="reveal">Where I've built things</h2>
+    <div class="timeline" id="timeline">
+
+      <article class="job current reveal">
+        <div class="job-head">
+          <h3><svg class="ico"><use href="#i-cloud"/></svg>GCP Cloud Platform Engineer</h3>
+          <span class="when">Sep 2021 to present</span>
+        </div>
+        <p class="co">Cognizant</p>
+        <ul>
+          <li>Designed a secure, scalable GCP landing zone covering IAM, VPC networking, resource hierarchy and compliance controls for multi-project adoption.</li>
+          <li>Managed version-controlled environments with Terraform, using GitHub Copilot, Claude, Codex and Gemini Enterprise to draft modules and speed up root-cause analysis.</li>
+          <li>Led AWS-to-GCP migrations, moving S3, Lambda, API Gateway and CloudFront workloads to Cloud Storage, Cloud Run and Cloud Load Balancing.</li>
+          <li>Hardened core GCE, GKE and Cloud SQL infrastructure with VPC Service Controls, Cloud Armor, Secret Manager and least-privilege IAM.</li>
+          <li>Automated CI/CD across Jenkins, GitLab CI and GitHub Actions, deploying microservices on GKE with Helm charts.</li>
+        </ul>
+        <div class="tags"><span>GCP</span><span>Terraform</span><span>GKE</span><span>Helm</span><span>GitHub Actions</span><span>Cloud Armor</span></div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-head">
+          <h3><svg class="ico"><use href="#i-shield"/></svg>Site Reliability Engineer</h3>
+          <span class="when">Oct 2018 to Sep 2021</span>
+        </div>
+        <p class="co">UST Global</p>
+        <ul>
+          <li>Automated infrastructure with Terraform and Ansible, and monitored applications with Kibana, Grafana and AppDynamics.</li>
+          <li>Deployed applications to GKE on Google Cloud and to EC2, EBS and EKS on AWS.</li>
+          <li>Tracked application and infrastructure vulnerabilities with Fortify, Nexus IQ, SonarQube and Rapid7.</li>
+          <li>Built CI/CD pipelines with Jenkins, TeamCity and Octopus Deploy.</li>
+        </ul>
+        <div class="tags"><span>Terraform</span><span>Ansible</span><span>Grafana</span><span>EKS</span><span>SonarQube</span></div>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-head">
+          <h3><svg class="ico"><use href="#i-pipe"/></svg>DevOps Engineer</h3>
+          <span class="when">Apr 2017 to Apr 2018</span>
+        </div>
+        <p class="co">TEKsystems</p>
+        <ul>
+          <li>Ran CI/CD with Jenkins and Rundeck, and managed applications on AWS.</li>
+          <li>Set up infrastructure monitoring with Nagios and Icinga2, and application monitoring with Splunk and New Relic.</li>
+          <li>Configured Apache and JBoss for AEM deployments.</li>
+        </ul>
+      </article>
+
+      <article class="job reveal">
+        <div class="job-head">
+          <h3><svg class="ico"><use href="#i-gear"/></svg>Build and Release Engineer</h3>
+          <span class="when">Sep 2012 to Apr 2017</span>
+        </div>
+        <p class="co">TCS</p>
+        <ul>
+          <li>Built release processes with SVN, Git, Jenkins, Maven, Ant, SonarQube and Artifactory.</li>
+          <li>Administered Linux servers and web/app servers including Apache, Nginx, Tomcat, JBoss and WildFly.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="kicker reveal">// 02 skills</p>
+    <h2 class="reveal">What I work with</h2>
+    <div class="skills">
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-cloud"/></svg></div><h3>Cloud</h3><p>Google Cloud (GCE, GKE, Cloud Run, Cloud SQL, VPC) and AWS (EC2, EKS, Lambda, S3)</p><div class="bar"><i data-w="92"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-gear"/></svg></div><h3>Infrastructure as code</h3><p>Terraform, Ansible, Helm, and version-controlled, reproducible environments</p><div class="bar"><i data-w="95"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><h3>Delivery</h3><p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Security</h3><p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p><div class="bar"><i data-w="88"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><h3>Monitoring</h3><p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p><div class="bar"><i data-w="85"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><h3>AI-assisted DevOps</h3><p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p><div class="bar"><i data-w="90"></i></div></div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <p class="kicker reveal">// 03 certifications</p>
+    <h2 class="reveal">Credentials</h2>
+
+    <div class="cert-group reveal">
+      <h3><svg class="ico"><use href="#i-cloud"/></svg>Google Cloud</h3>
+      <div class="certs">
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Professional Cloud Architect</strong><small>Google Cloud</small></div></div>
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Professional Cloud Network Engineer</strong><small>Google Cloud</small></div></div>
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Professional Cloud Security Engineer</strong><small>Google Cloud</small></div></div>
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Professional Cloud DevOps Engineer</strong><small>Google Cloud</small></div></div>
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Associate Cloud Engineer</strong><small>Google Cloud</small></div></div>
+        <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Associate Data Practitioner</strong><small>Google Cloud</small></div></div>
+      </div>
+    </div>
+
+    <div class="cert-group reveal">
+      <h3><svg class="ico"><use href="#i-spark"/></svg>Gemini Enterprise, Certified Partner Specialist</h3>
+      <div class="certs">
+        <div class="cert"><span class="badge b-gem"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><div><strong>Gemini Enterprise Deployment</strong><small>Partner Specialist</small></div></div>
+        <div class="cert"><span class="badge b-gem"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><div><strong>Gemini Enterprise Agent Development</strong><small>Partner Specialist</small></div></div>
+      </div>
+    </div>
+
+    <div class="cert-group reveal">
+      <h3><svg class="ico"><use href="#i-spark"/></svg>Anthropic</h3>
+      <div class="certs">
+        <div class="cert"><span class="badge b-claude"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><strong>Claude Certified Developer – Foundations</strong><small>Anthropic</small></div></div>
+      </div>
+    </div>
+
+    <div class="cert-group reveal">
+      <h3><svg class="ico"><use href="#i-lock"/></svg>HashiCorp</h3>
+      <div class="certs">
+        <div class="cert"><span class="badge b-hc"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><strong>Certified: Vault Associate</strong><small>HashiCorp</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="kicker reveal">// 04 education</p>
+    <h2 class="reveal">Education</h2>
+    <div class="edu reveal">
+      <svg class="ico"><use href="#i-book"/></svg>
+      <div><strong>B.Tech, Electronics and Communication</strong><br><span style="color:var(--muted)">Chengannur Engineering College (CUSAT University), 2012</span></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <p class="kicker reveal">// 05 contact</p>
+    <h2 class="reveal">Let's build something reliable</h2>
+    <p class="reveal">Open to senior cloud, DevOps and platform roles, including remote work.</p>
+    <p class="reveal"><a class="mail" href="mailto:bibinsabu@gmail.com">bibinsabu@gmail.com</a></p>
+    <div class="links reveal">
+      <a class="btn" href="mailto:bibinsabu@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Email me</a>
+      <a class="btn ghost" href="https://in.linkedin.com/in/bibin-sabu" rel="noopener"><svg class="ico"><use href="#i-link"/></svg>LinkedIn</a>
+    </div>
+  </section>
+
+  <footer><span>© Bibin Sabu</span><span>built with care, on GCP</span></footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  // typing role animation
+  var roles = ['GCP Cloud Platform Engineer','Terraform builder','GKE operator','Pipeline automation engineer','Gemini Enterprise partner'];
+  var el = document.getElementById('typed');
+  if (el && !reduce) {
+    var r = 0, c = roles[0].length, del = true;
+    el.textContent = roles[0];
+    setInterval(function(){
+      var word = roles[r];
+      if (del) { c--; if (c <= 0) { del = false; r = (r + 1) % roles.length; } }
+      else { c++; if (c >= roles[r].length) { del = true; setTimeout(function(){}, 0); } }
+      word = roles[r];
+      el.textContent = word.slice(0, c);
+    }, 70);
+  }
+
+  // counters
+  function countUp(node){
+    var target = +node.getAttribute('data-count'), t0 = null, dur = 1200;
+    if (reduce) { node.textContent = target; return; }
+    function step(ts){ if(!t0) t0 = ts; var p = Math.min((ts - t0)/dur,1); node.textContent = Math.round(target * (1 - Math.pow(1-p,3))); if (p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+
+  // reveal and triggers
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      var t = e.target;
+      t.classList.add('in');
+      t.querySelectorAll && t.querySelectorAll('[data-count]').forEach(countUp);
+      if (t.matches && t.matches('[data-count]')) countUp(t);
+      t.querySelectorAll && t.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      if (t.classList.contains('skill')) { var b = t.querySelector('.bar i'); if (b) b.style.width = b.getAttribute('data-w') + '%'; }
+      if (t.id === 'timeline') t.style.setProperty('--prog', 1);
+      io.unobserve(t);
+    });
+  }, {threshold: 0.15}) : null;
+
+  document.querySelectorAll('.reveal, .stats, .timeline').forEach(function(n){
+    if (io) io.observe(n); else { n.classList.add('in'); }
+  });
+  var tl = document.getElementById('timeline');
+  if (tl && io) io.observe(tl);
+  document.querySelectorAll('.stat b').forEach(function(b){ if (!io) countUp(b); });
+  if (!io) document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+
+  // hero network background (pauses when off screen; static for reduced motion)
+  (function(){
+    var c = document.getElementById('net');
+    if (!c || !c.getContext) return;
+    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, nodes = [], running = false, raf = 0;
+    function accent(){ return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0B7A65'; }
+    function size(){
+      var r = c.parentElement.getBoundingClientRect();
+      W = r.width; H = r.height;
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      c.style.width = W + 'px'; c.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.max(18, Math.min(60, Math.floor(W * H / 18000)));
+      nodes = [];
+      for (var i = 0; i < n; i++) nodes.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3 });
+    }
+    function frame(){
+      ctx.clearRect(0, 0, W, H);
+      var a = accent(), i, j, p, q, dx, dy, d;
+      if (!reduce) {
+        for (i = 0; i < nodes.length; i++) {
+          p = nodes[i]; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1;
+          if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+      }
+      ctx.strokeStyle = a; ctx.lineWidth = 1;
+      for (i = 0; i < nodes.length; i++) for (j = i + 1; j < nodes.length; j++) {
+        p = nodes[i]; q = nodes[j]; dx = p.x - q.x; dy = p.y - q.y; d = Math.sqrt(dx*dx + dy*dy);
+        if (d < 140) { ctx.globalAlpha = (1 - d/140) * .32; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+      }
+      ctx.globalAlpha = .75; ctx.fillStyle = a;
+      for (i = 0; i < nodes.length; i++) { p = nodes[i]; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI*2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+      if (running && !reduce) raf = requestAnimationFrame(frame);
+    }
+    size(); frame();
+    window.addEventListener('resize', function(){ size(); frame(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function(es){
+        running = es[0].isIntersecting;
+        if (running && !reduce) { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+      }).observe(c);
+    } else if (!reduce) { running = true; raf = requestAnimationFrame(frame); }
+  })();
+
+  // photo tilt (desktop, motion allowed)
+  if (!reduce && window.matchMedia('(hover:hover)').matches) {
+    document.querySelectorAll('.portrait').forEach(function(s){
+      s.addEventListener('mousemove', function(ev){
+        var r = s.getBoundingClientRect(), x = (ev.clientX - r.left)/r.width - .5, y = (ev.clientY - r.top)/r.height - .5;
+        s.style.transform = 'perspective(600px) rotateX(' + (-y*6) + 'deg) rotateY(' + (x*8) + 'deg) translateY(-3px)';
+      });
+      s.addEventListener('mouseleave', function(){ s.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
