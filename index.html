@@ -147,6 +147,15 @@ header.top .btn{margin-left:.5rem}
   .timeline::before,.bar i{transition:none}
   *{transition:none !important}
 }
+
+/* ============ Enhanced Skills Tooltips ============ */
+.skill .bar { position: relative; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: .9rem; }
+.skill .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 1.2s cubic-bezier(.2,.7,.2,1); position: relative; z-index: 1; }
+.skill .bar::after { content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-4px); padding: .4rem .8rem; background: var(--ink); color: var(--surface); font-size: .75rem; border-radius: .4rem; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.skill:hover .bar::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+
+/* ============ Dark Mode Toggle ============ */
+:root { color-scheme: light dark; }
 </style>
 </head>
 <body>
@@ -177,6 +186,10 @@ header.top .btn{margin-left:.5rem}
       <a href="#contact">contact</a>
     </nav>
     <a class="btn ghost small resume" href="assets/Bibin_Sabu_Resume.pdf" download>Download resume</a>
+    <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()" id="themeToggle">
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M12 2L15 8h-4l-3 9l11 2v2H9v-2L12 2z"/></svg>
+    </button>
   </header>
 
   <div class="hero" id="top">
@@ -269,12 +282,12 @@ header.top .btn{margin-left:.5rem}
     <p class="kicker reveal">// 02 skills</p>
     <h2 class="reveal">What I work with</h2>
     <div class="skills">
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-cloud"/></svg></div><h3>Cloud</h3><p>Google Cloud (GCE, GKE, Cloud Run, Cloud SQL, VPC) and AWS (EC2, EKS, Lambda, S3)</p><div class="bar"><i data-w="92"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-gear"/></svg></div><h3>Infrastructure as code</h3><p>Terraform, Ansible, Helm, and version-controlled, reproducible environments</p><div class="bar"><i data-w="95"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><h3>Delivery</h3><p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p><div class="bar"><i data-w="90"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Security</h3><p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p><div class="bar"><i data-w="88"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><h3>Monitoring</h3><p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p><div class="bar"><i data-w="85"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><h3>AI-assisted DevOps</h3><p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p><div class="bar"><i data-w="90"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-cloud"/></svg></div><h3>Cloud</h3><p>Google Cloud (GCE, GKE, Cloud Run, Cloud SQL, VPC) and AWS (EC2, EKS, Lambda, S3)</p><div class="bar"><i data-w="92" data-tooltip="92% proficiency"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-gear"/></svg></div><h3>Infrastructure as code</h3><p>Terraform, Ansible, Helm, and version-controlled, reproducible environments</p><div class="bar"><i data-w="95" data-tooltip="95% proficiency"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><h3>Delivery</h3><p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p><div class="bar"><i data-w="90" data-tooltip="90% proficiency"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Security</h3><p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p><div class="bar"><i data-w="88" data-tooltip="88% proficiency"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><h3>Monitoring</h3><p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p><div class="bar"><i data-w="85" data-tooltip="85% proficiency"></i></div></div>
+      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><h3>AI-assisted DevOps</h3><p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p><div class="bar"><i data-w="90" data-tooltip="90% proficiency"></i></div></div>
     </div>
   </section>
 
@@ -447,6 +460,44 @@ header.top .btn{margin-left:.5rem}
       s.addEventListener('mouseleave', function(){ s.style.transform = ''; });
     });
   }
+
+  // theme toggle functionality
+  (function(){
+    var html = document.documentElement;
+    var themeToggle = document.getElementById('themeToggle');
+    var sunIcon, moonIcon;
+
+    if (themeToggle) {
+      sunIcon = themeToggle.querySelector('.sun');
+      moonIcon = themeToggle.querySelector('.moon');
+
+      function toggleTheme(){
+        var isDark = html.getAttribute('data-theme') === 'dark';
+        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        if (sunIcon && moonIcon) {
+          sunIcon.style.display = isDark ? 'none' : 'block';
+          moonIcon.style.display = isDark ? 'block' : 'none';
+        }
+      }
+
+      // Initialize on load
+      toggleTheme();
+
+      // Click handler
+      themeToggle.addEventListener('click', toggleTheme);
+    }
+
+    // Check for saved theme preference on page load
+    var savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      html.setAttribute('data-theme', savedTheme);
+      if (sunIcon && moonIcon) {
+        sunIcon.style.display = savedTheme === 'dark' ? 'none' : 'block';
+        moonIcon.style.display = savedTheme === 'dark' ? 'block' : 'none';
+      }
+    }
+  })();
 })();
 </script>
 </body>
