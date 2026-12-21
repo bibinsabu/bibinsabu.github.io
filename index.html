@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bibin Sabu | Cloud and DevOps Engineer</title>
 <meta name="description" content="Bibin Sabu, Cloud and DevOps Engineer with 14 years of experience in GCP, Terraform, Kubernetes, CI/CD, HashiCorp Vault and Gemini Enterprise.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bibin Sabu | Cloud and DevOps Engineer">
+<meta property="og:description" content="14 years building and running enterprise cloud infrastructure across GCP, AWS, Terraform, GKE, CI/CD, and AI-assisted DevOps.">
+<meta property="og:image" content="https://bibinsabu.github.io/assets/headshot.jpg">
+<meta property="og:url" content="https://bibinsabu.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B7A65' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -12,17 +19,20 @@
 :root{
   --bg:#F5F7F9; --surface:#FFFFFF; --ink:#0F1B2A; --muted:#4E5D6C; --line:#D5DDE5; --accent:#0B7A65; --accent2:#2A5BD7; --accent-ink:#FFFFFF;
   --head:"Space Grotesk","Helvetica Neue",Arial,sans-serif; --body:"Inter","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme: light dark;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){--bg:#0B1420;--surface:#122030;--ink:#E6EDF3;--muted:#9AABBB;--line:#24364A;--accent:#3DDC97;--accent2:#7AA7FF;--accent-ink:#0B1420}
 }
-:root[data-theme="dark"]{--bg:#0B1420;--surface:#122030;--ink:#E6EDF3;--muted:#9AABBB;--line:#24364A;--accent:#3DDC97;--accent2:#7AA7FF;--accent-ink:#0B1420}
+:root[data-theme="dark"]{--bg:#0B1420;--surface:#122030;--ink:#E6EDF3;--muted:#9AABBB;--line:#24364A;--accent:#3DDC97;--accent2:#7AA7FF;--accent-ink:#0B1420;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);overflow-x:hidden}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ico{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .wrap{max-width:64rem;margin:0 auto;padding:0 1.5rem;position:relative;z-index:1}
 
@@ -31,24 +41,73 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
   background-size:48px 48px;opacity:.35;mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%)}
 
-header.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.25rem 0;font-family:var(--mono);font-size:.9rem}
+/* sticky glassmorphic header */
+header.top{
+  position:sticky;top:0;z-index:50;
+  display:flex;justify-content:space-between;align-items:center;gap:.85rem;flex-wrap:wrap;
+  padding:.85rem 1.25rem;margin:0 -1.25rem;
+  font-family:var(--mono);font-size:.88rem;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent);
+}
 header.top .logo{font-family:var(--head);font-weight:700;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:.5rem}
-header.top nav a{color:var(--muted);text-decoration:none;margin-left:1.25rem;transition:color .2s}
+header.top nav{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.15rem}
+header.top nav a{color:var(--muted);text-decoration:none;transition:color .2s}
 header.top nav a:hover{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:.5rem;margin-left:auto}
 
-.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding:3.5rem 0 4.5rem}
-@media (max-width:52rem){.hero{grid-template-columns:1fr;gap:2.5rem}}
-.hello{font-family:var(--mono);color:var(--accent);font-size:.95rem;margin:0 0 .75rem}
-h1{font:700 clamp(2.8rem,8vw,5.4rem)/1 var(--head);letter-spacing:-0.035em;margin:0 0 1rem}
+.cmd-btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  height:2.25rem;padding:0 .7rem;border-radius:.5rem;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  font:500 .8rem/1 var(--mono);cursor:pointer;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.cmd-btn:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-1px)}
+.cmd-btn kbd{font-family:var(--mono);font-size:.72rem;padding:.12rem .35rem;border-radius:.3rem;background:color-mix(in srgb,var(--line) 55%,transparent);color:var(--ink)}
+
+.theme-toggle{
+  height:2.25rem;padding:0 .75rem;border:1px solid var(--line);border-radius:.5rem;
+  background:var(--surface);color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  font:600 .82rem/1 var(--body);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.theme-toggle:hover{border-color:var(--accent);transform:translateY(-1px)}
+.theme-toggle .sun,.theme-toggle .moon{width:1.05rem;height:1.05rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.theme-label{white-space:nowrap}
+
+@media (max-width:56rem){
+  header.top nav{display:none}
+  .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .theme-toggle{width:2.25rem;padding:0}
+  .cmd-btn kbd{display:none}
+}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:3rem;align-items:center;padding:3rem 0 4rem}
+@media (max-width:52rem){.hero{grid-template-columns:1fr;gap:2.5rem;padding:2rem 0 3rem}}
+.status-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--mono);font-size:.78rem;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .8rem;margin:0 0 1rem;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);animation:pulseDot 2.2s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+.hello{font-family:var(--mono);color:var(--accent);font-size:.95rem;margin:0 0 .6rem}
+h1{font:700 clamp(2.8rem,8vw,5.2rem)/1 var(--head);letter-spacing:-0.035em;margin:0 0 1rem}
 .typed{font:500 clamp(1.15rem,2.7vw,1.5rem)/1.4 var(--head);color:var(--accent2);margin:0 0 1.25rem;min-height:2.1em}
 .typed::after{content:"|";margin-left:.15rem;color:var(--accent);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .summary{color:var(--muted);max-width:38rem;margin:0 0 1.75rem}
 .cta-row{display:flex;gap:.75rem;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.2rem;border-radius:.5rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--accent);color:var(--accent-ink);padding:.7rem 1.2rem;border-radius:.5rem;font-weight:600;text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-family:var(--body);font-size:.95rem;transition:transform .2s,box-shadow .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px -8px var(--accent)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.ghost:hover{border-color:var(--accent);box-shadow:none}
+.btn.small{padding:.45rem .85rem;font-size:.85rem}
 
 /* stat tiles with counters */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
@@ -60,13 +119,26 @@ h1{font:700 clamp(2.8rem,8vw,5.4rem)/1 var(--head);letter-spacing:-0.035em;margi
 
 section{padding:4rem 0;border-top:1px solid var(--line)}
 .kicker{font-family:var(--mono);color:var(--accent);font-size:.9rem;margin:0 0 .4rem}
-h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;margin:0 0 2.25rem}
+h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;margin:0 0 1.5rem}
+.section-sub{color:var(--muted);max-width:44rem;margin:-.75rem 0 2rem}
 
 /* timeline */
+.filter-banner{
+  display:none;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--accent) 10%,var(--surface));
+  border:1px solid var(--accent);border-radius:.65rem;padding:.65rem 1rem;margin-bottom:1.25rem;
+  font-family:var(--mono);font-size:.85rem;
+}
+.filter-banner.active{display:flex}
+.filter-banner button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:.4rem;padding:.25rem .65rem;font-family:var(--mono);font-size:.8rem;cursor:pointer}
+.filter-banner button:hover{border-color:var(--accent);color:var(--accent)}
+
 .timeline{position:relative;padding-left:2.25rem}
 .timeline::before{content:"";position:absolute;left:.5rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--accent),var(--accent2) 60%,var(--line));transform-origin:top;transform:scaleY(var(--prog,0));transition:transform 1.2s ease}
-.job{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.5rem 1.6rem;margin-bottom:1.25rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.job{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.5rem 1.6rem;margin-bottom:1.25rem;transition:transform .25s,border-color .25s,box-shadow .25s,opacity .25s}
 .job:hover{transform:translateX(4px);border-color:var(--accent);box-shadow:0 12px 30px -18px var(--accent)}
+.job.dimmed{opacity:.35}
+.job.highlighted{border-color:var(--accent);box-shadow:0 12px 32px -16px var(--accent)}
 .job::before{content:"";position:absolute;left:-2.2rem;top:1.75rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
 .job.current::before{background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--accent)}
 .job-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem;align-items:baseline}
@@ -81,21 +153,71 @@ h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;m
 .tags span{font-family:var(--mono);font-size:.78rem;border:1px solid var(--line);border-radius:999px;padding:.18rem .65rem;color:var(--muted);transition:border-color .2s,color .2s}
 .job:hover .tags span{border-color:var(--accent2);color:var(--ink)}
 
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
-.skill{background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.3rem;transition:transform .25s,border-color .25s}
-.skill:hover{transform:translateY(-4px);border-color:var(--accent2)}
-.skill .ico-wrap{width:2.6rem;height:2.6rem;border-radius:.6rem;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);margin-bottom:.9rem}
-.skill h3{font:600 1.05rem/1.3 var(--head);margin:0 0 .5rem}
-.skill p{margin:0;color:var(--muted);font-size:.93rem}
-.bar{height:6px;border-radius:3px;background:var(--line);margin-top:.9rem;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+/* architectures */
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:1.15rem}
+.arch-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:.95rem;
+  padding:1.35rem;display:flex;flex-direction:column;gap:.9rem;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.arch-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 34px -22px var(--accent)}
+.arch-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.arch-tag{font-family:var(--mono);font-size:.74rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:.2rem .6rem;border-radius:999px}
+.arch-card h3{font:700 1.12rem/1.3 var(--head);margin:0}
+.arch-card p{margin:0;color:var(--muted);font-size:.92rem}
+.arch-diagram{
+  background:color-mix(in srgb,var(--bg) 70%,var(--surface));
+  border:1px solid var(--line);border-radius:.65rem;padding:.75rem;
+}
+.arch-diagram svg{width:100%;height:auto;display:block}
+.arch-metrics{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.25rem}
+.arch-metrics span{font-family:var(--mono);font-size:.75rem;color:var(--ink);border:1px solid var(--line);border-radius:.4rem;padding:.2rem .5rem}
 
-/* certifications */
+/* skills (fixed tooltip overflow + interactive filter) */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.skill{
+  background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1.3rem;
+  cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.skill:hover{transform:translateY(-4px);border-color:var(--accent2)}
+.skill.active{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 28%,transparent)}
+.skill-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.75rem}
+.skill .ico-wrap{width:2.6rem;height:2.6rem;border-radius:.6rem;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.skill-hint{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.15rem .5rem}
+.skill.active .skill-hint{border-color:var(--accent);color:var(--accent)}
+.skill h3{font:600 1.05rem/1.3 var(--head);margin:0 0 .45rem}
+.skill p{margin:0;color:var(--muted);font-size:.92rem}
+.bar{position:relative;margin-top:.95rem}
+.bar-track{position:relative;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar-tip{
+  position:absolute;bottom:calc(100% + 8px);right:0;
+  padding:.3rem .65rem;background:var(--ink);color:var(--surface);
+  font-family:var(--mono);font-size:.73rem;border-radius:.4rem;white-space:nowrap;
+  opacity:0;visibility:hidden;transform:translateY(4px);
+  transition:opacity .2s ease,transform .2s ease;z-index:10;
+  box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;
+}
+.skill:hover .bar-tip,.skill:focus-visible .bar-tip{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* certifications + filter pills */
+.cert-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
+.cert-pill{
+  font-family:var(--mono);font-size:.82rem;padding:.4rem .85rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.cert-pill:hover{border-color:var(--accent);color:var(--ink)}
+.cert-pill.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+
 .cert-group h3{font:600 1rem/1.3 var(--head);color:var(--muted);text-transform:none;margin:2rem 0 1rem;display:flex;align-items:center;gap:.5rem}
 .cert-group h3:first-child{margin-top:0}
+.cert-group.hidden{display:none}
 .certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.9rem}
-.cert{display:flex;gap:.9rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.05rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cert{position:relative;overflow:hidden;display:flex;gap:.9rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.05rem;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cert::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
+.cert:hover::after{transform:translateX(120%)}
 .cert:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 14px 30px -20px var(--accent)}
 .badge{flex:none;width:2.8rem;height:2.8rem;border-radius:50%;display:grid;place-items:center;color:#fff}
 .badge svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -119,13 +241,11 @@ h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;m
 
 footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--muted);font-family:var(--mono);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
 
-/* hero: network canvas, portrait, resume button */
+/* hero: network canvas, portrait */
 .hero > *{position:relative;z-index:1}
 #net{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;
   -webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%)}
 [hidden]{display:none !important}
-.btn.small{padding:.45rem .9rem;font-size:.9rem}
-header.top .btn{margin-left:.5rem}
 .portrait-wrap{display:flex;justify-content:center;margin-bottom:1.5rem}
 .portrait{position:relative;isolation:isolate;width:min(14rem,70vw);aspect-ratio:431/600;border-radius:1.25rem;transition:transform .35s ease;will-change:transform}
 .portrait::before{content:"";position:absolute;inset:-5px;border-radius:1.4rem;z-index:-1;background:conic-gradient(from 0deg,var(--accent),var(--accent2),var(--accent));animation:spin 9s linear infinite}
@@ -134,77 +254,64 @@ header.top .btn{margin-left:.5rem}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
 
+/* interactive CLI modal */
+.cli-backdrop{
+  position:fixed;inset:0;z-index:200;display:none;place-items:center;padding:1rem;
+  background:rgba(11,20,32,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.cli-backdrop.open{display:grid}
+.cli-modal{
+  width:min(42rem,100%);background:var(--surface);border:1px solid var(--line);border-radius:1rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden;font-family:var(--mono);
+}
+.cli-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+  padding:.75rem 1rem;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,var(--surface));
+  font-size:.82rem;color:var(--muted);
+}
+.cli-dots{display:flex;gap:.4rem;align-items:center}
+.cli-dots i{width:10px;height:10px;border-radius:50%;display:block;background:var(--line)}
+.cli-dots i:first-child{background:#ff5f56}
+.cli-dots i:nth-child(2){background:#ffbd2e}
+.cli-dots i:nth-child(3){background:#27c93f}
+.cli-close{background:none;border:1px solid var(--line);color:var(--muted);border-radius:.35rem;padding:.15rem .5rem;font-family:var(--mono);font-size:.75rem;cursor:pointer}
+.cli-close:hover{color:var(--ink);border-color:var(--accent)}
+.cli-body{padding:1rem;max-height:19rem;overflow-y:auto;font-size:.85rem;line-height:1.55}
+.cli-line{margin:.35rem 0;white-space:pre-wrap;word-break:break-word}
+.cli-line.cmd{color:var(--accent)}
+.cli-line.out{color:var(--muted)}
+.cli-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:0 1rem .75rem}
+.cli-chips button{
+  font-family:var(--mono);font-size:.75rem;padding:.25rem .6rem;border-radius:999px;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;
+}
+.cli-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.cli-input-row{display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 50%,var(--surface))}
+.cli-input-row span{color:var(--accent);font-weight:600}
+.cli-input-row input{flex:1;background:transparent;border:none;color:var(--ink);font:inherit;font-size:.88rem;outline:none}
+
+/* toast notification */
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;z-index:250;
+  background:var(--ink);color:var(--surface);font-family:var(--mono);font-size:.82rem;
+  padding:.65rem 1rem;border-radius:.6rem;border:1px solid var(--accent);
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+  opacity:0;transform:translateY(12px);pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
 /* scroll reveal: only hidden when JS is running */
 .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.in{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .typed::after{animation:none}
-  .portrait::before,.portrait img{animation:none}
+  .typed::after,.status-dot,.portrait::before,.portrait img{animation:none}
   #net{display:none}
   .js .reveal{opacity:1;transform:none;transition:none}
-  .timeline::before,.bar i{transition:none}
+  .timeline::before,.bar-track i,.theme-toggle,.cert::after{transition:none}
   *{transition:none !important}
-}
-
-/* ============ Enhanced Skills Tooltips ============ */
-.skill .bar { position: relative; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: .9rem; }
-.skill .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 3px; transition: width 1.2s cubic-bezier(.2,.7,.2,1); position: relative; z-index: 1; }
-.skill .bar::after { content: attr(data-tooltip); position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%) translateY(-4px); padding: .4rem .8rem; background: var(--ink); color: var(--surface); font-size: .75rem; border-radius: .4rem; white-space: nowrap; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease; z-index: 10; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
-.skill:hover .bar::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
-
-/* ============ Dark Mode Toggle ============ */
-:root { color-scheme: light dark; }
-:root[data-theme="dark"] { color-scheme: dark; }
-:root[data-theme="light"] { color-scheme: light; }
-.theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 100;
-  min-width: 5.4rem;
-  height: 2.75rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: .45rem;
-  padding: 0 .85rem;
-  font: 600 .82rem/1 var(--body);
-  box-shadow: 0 6px 20px rgba(15,27,42,.12);
-  transition: background .2s, border-color .2s, transform .2s;
-}
-.theme-toggle:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-.theme-toggle .sun,
-.theme-toggle .moon {
-  width: 1.15rem;
-  height: 1.15rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex: none;
-}
-.theme-label { white-space: nowrap; }
-@media (max-width:52rem) {
-  .theme-toggle { top: .75rem; right: .75rem; min-width: 2.75rem; width: 2.75rem; padding: 0; }
-  .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .theme-toggle { transition: none; }
 }
 </style>
 </head>
@@ -220,10 +327,10 @@ header.top .btn{margin-left:.5rem}
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -231,21 +338,30 @@ header.top .btn{margin-left:.5rem}
     <a class="logo" href="#top"><svg class="ico" style="color:var(--accent)"><use href="#i-cloud"/></svg>bibin.sabu</a>
     <nav aria-label="Sections">
       <a href="#experience">experience</a>
+      <a href="#architectures">architectures</a>
       <a href="#skills">skills</a>
       <a href="#certifications">certifications</a>
       <a href="#contact">contact</a>
     </nav>
-    <a class="btn ghost small resume" href="assets/Bibin_Sabu_Resume.pdf" download>Download resume</a>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" id="themeToggle">
-      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-      <span class="theme-label">Dark</span>
-    </button>
+    <div class="header-actions">
+      <button class="cmd-btn" type="button" id="openCli" title="Open interactive terminal (Ctrl+K / Cmd+K)">
+        <svg class="ico" style="width:1rem;height:1rem"><use href="#i-term"/></svg>
+        <span>CLI</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <a class="btn ghost small resume" href="assets/Bibin_Sabu_Resume.pdf" download>Resume</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" id="themeToggle">
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
   </header>
 
   <div class="hero" id="top">
     <canvas id="net" aria-hidden="true"></canvas>
     <div>
+      <div class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open to Senior / Staff Cloud &amp; Platform roles</div>
       <p class="hello">&gt; hello, world. I am</p>
       <h1>Bibin Sabu</h1>
       <p class="typed" id="typed" aria-live="polite">GCP Cloud Platform Engineer</p>
@@ -254,24 +370,29 @@ header.top .btn{margin-left:.5rem}
         <a class="btn" href="mailto:bibinsabu@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Get in touch</a>
         <a class="btn ghost" href="https://in.linkedin.com/in/bibin-sabu" rel="noopener"><svg class="ico"><use href="#i-link"/></svg>LinkedIn</a>
         <a class="btn ghost resume" href="assets/Bibin_Sabu_Resume.pdf" download><svg class="ico"><use href="#i-arrow"/></svg>Download resume</a>
+        <button class="btn ghost" type="button" id="heroCliBtn"><svg class="ico"><use href="#i-term"/></svg>Run CLI</button>
       </div>
     </div>
     <div>
-    <div class="portrait-wrap"><div class="portrait"><img src="assets/headshot.jpg" alt="Bibin Sabu, GCP Cloud Platform Engineer" width="431" height="600"></div></div>
-    <div class="stats">
-      <div class="stat"><svg class="ico"><use href="#i-chart"/></svg><b data-count="14">0</b><span>years in cloud and DevOps</span></div>
-      <div class="stat"><svg class="ico"><use href="#i-cap"/></svg><b data-count="10">0</b><span>certifications</span></div>
-      <div class="stat"><svg class="ico"><use href="#i-cloud"/></svg><b data-count="2">0</b><span>cloud platforms: GCP and AWS</span></div>
-    </div>
+      <div class="portrait-wrap"><div class="portrait"><img src="assets/headshot.jpg" alt="Bibin Sabu, GCP Cloud Platform Engineer" width="431" height="600"></div></div>
+      <div class="stats">
+        <div class="stat"><svg class="ico"><use href="#i-chart"/></svg><b data-count="14">0</b><span>years in cloud and DevOps</span></div>
+        <div class="stat"><svg class="ico"><use href="#i-cap"/></svg><b data-count="10">0</b><span>certifications</span></div>
+        <div class="stat"><svg class="ico"><use href="#i-cloud"/></svg><b data-count="2">0</b><span>cloud platforms: GCP and AWS</span></div>
+      </div>
     </div>
   </div>
 
   <section id="experience">
     <p class="kicker reveal">// 01 experience</p>
     <h2 class="reveal">Where I've built things</h2>
+    <div class="filter-banner" id="expFilterBanner" role="status">
+      <span id="expFilterText">Filtered by skill</span>
+      <button type="button" id="clearExpFilter">Clear filter</button>
+    </div>
     <div class="timeline" id="timeline">
 
-      <article class="job current reveal">
+      <article class="job current reveal" data-skills="cloud,iac,delivery,security,ai">
         <div class="job-head">
           <h3><svg class="ico"><use href="#i-cloud"/></svg>GCP Cloud Platform Engineer</h3>
           <span class="when">Sep 2021 to present</span>
@@ -287,7 +408,7 @@ header.top .btn{margin-left:.5rem}
         <div class="tags"><span>GCP</span><span>Terraform</span><span>GKE</span><span>Helm</span><span>GitHub Actions</span><span>Cloud Armor</span></div>
       </article>
 
-      <article class="job reveal">
+      <article class="job reveal" data-skills="cloud,iac,delivery,security,monitoring">
         <div class="job-head">
           <h3><svg class="ico"><use href="#i-shield"/></svg>Site Reliability Engineer</h3>
           <span class="when">Oct 2018 to Sep 2021</span>
@@ -302,7 +423,7 @@ header.top .btn{margin-left:.5rem}
         <div class="tags"><span>Terraform</span><span>Ansible</span><span>Grafana</span><span>EKS</span><span>SonarQube</span></div>
       </article>
 
-      <article class="job reveal">
+      <article class="job reveal" data-skills="cloud,delivery,monitoring">
         <div class="job-head">
           <h3><svg class="ico"><use href="#i-pipe"/></svg>DevOps Engineer</h3>
           <span class="when">Apr 2017 to Apr 2018</span>
@@ -315,7 +436,7 @@ header.top .btn{margin-left:.5rem}
         </ul>
       </article>
 
-      <article class="job reveal">
+      <article class="job reveal" data-skills="delivery,security">
         <div class="job-head">
           <h3><svg class="ico"><use href="#i-gear"/></svg>Build and Release Engineer</h3>
           <span class="when">Sep 2012 to Apr 2017</span>
@@ -329,24 +450,134 @@ header.top .btn{margin-left:.5rem}
     </div>
   </section>
 
+  <section id="architectures">
+    <p class="kicker reveal">// 02 architectures</p>
+    <h2 class="reveal">Reference systems I've designed</h2>
+    <p class="section-sub reveal">Production cloud patterns delivered with Terraform, security guardrails, and automated pipelines.</p>
+    <div class="arch-grid">
+      <article class="arch-card reveal">
+        <div class="arch-top"><span class="arch-tag">GCP Foundation</span><span class="when">Multi-Project</span></div>
+        <h3>Enterprise GCP Landing Zone</h3>
+        <p>Modular Terraform foundation establishing org hierarchy, Shared VPC networking, and perimeter security for multi-team adoption.</p>
+        <div class="arch-diagram" aria-hidden="true">
+          <svg viewBox="0 0 320 110" fill="none">
+            <rect x="8" y="10" width="90" height="36" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="53" y="32" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">Org &amp; IAM</text>
+            <path d="M98 28h20" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="118" y="10" width="90" height="36" rx="6" stroke="var(--accent2)" stroke-width="1.5"/>
+            <text x="163" y="32" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">Shared VPC</text>
+            <path d="M208 28h20" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="228" y="10" width="84" height="36" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="270" y="32" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">VPC-SC</text>
+            <path d="M163 46v18" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="65" y="64" width="196" height="34" rx="6" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="163" y="85" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="10">GKE · Cloud SQL · Secret Mgr</text>
+          </svg>
+        </div>
+        <div class="arch-metrics"><span>Terraform Modules</span><span>Least-Privilege IAM</span><span>VPC-SC</span></div>
+      </article>
+
+      <article class="arch-card reveal">
+        <div class="arch-top"><span class="arch-tag">Migration</span><span class="when">AWS → GCP</span></div>
+        <h3>Serverless Workload Migration</h3>
+        <p>Re-architected S3, Lambda, API Gateway, and CloudFront services onto Cloud Storage, Cloud Run, and Cloud Load Balancing.</p>
+        <div class="arch-diagram" aria-hidden="true">
+          <svg viewBox="0 0 320 110" fill="none">
+            <rect x="8" y="14" width="84" height="82" rx="6" stroke="var(--line)" stroke-width="1.5"/>
+            <text x="50" y="36" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9">AWS Legacy</text>
+            <text x="50" y="56" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9">Lambda / S3</text>
+            <text x="50" y="74" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9">CloudFront</text>
+            <path d="M96 55h34" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="m124 49 6 6-6 6" stroke="var(--accent)" stroke-width="1.8"/>
+            <rect x="134" y="14" width="86" height="36" rx="6" stroke="var(--accent2)" stroke-width="1.5"/>
+            <text x="177" y="36" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">Cloud Armor</text>
+            <path d="M177 50v12" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="134" y="62" width="178" height="34" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="223" y="83" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">Cloud LB → Cloud Run + GCS</text>
+          </svg>
+        </div>
+        <div class="arch-metrics"><span>Cloud Run</span><span>Cloud Armor</span><span>Cloud Load Balancing</span></div>
+      </article>
+
+      <article class="arch-card reveal">
+        <div class="arch-top"><span class="arch-tag">CI/CD &amp; K8s</span><span class="when">Zero-Trust</span></div>
+        <h3>Hardened GKE Delivery Pipeline</h3>
+        <p>Automated build, security scanning, and Helm-based microservice rollouts across GitHub Actions, GitLab CI, and Jenkins.</p>
+        <div class="arch-diagram" aria-hidden="true">
+          <svg viewBox="0 0 320 110" fill="none">
+            <rect x="8" y="34" width="86" height="40" rx="6" stroke="var(--accent2)" stroke-width="1.5"/>
+            <text x="51" y="58" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">CI Pipeline</text>
+            <path d="M94 54h20" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="114" y="34" width="86" height="40" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="157" y="58" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">Helm Chart</text>
+            <path d="M200 54h20" stroke="var(--muted)" stroke-width="1.5"/>
+            <rect x="220" y="16" width="92" height="76" rx="6" stroke="var(--accent)" stroke-width="1.5"/>
+            <text x="266" y="44" text-anchor="middle" fill="var(--ink)" font-family="IBM Plex Mono" font-size="10">GKE Cluster</text>
+            <text x="266" y="64" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9">+ Secret Mgr</text>
+            <text x="266" y="79" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono" font-size="9">+ Cloud SQL</text>
+          </svg>
+        </div>
+        <div class="arch-metrics"><span>GKE</span><span>Helm</span><span>Vault / Secret Mgr</span></div>
+      </article>
+    </div>
+  </section>
+
   <section id="skills">
-    <p class="kicker reveal">// 02 skills</p>
+    <p class="kicker reveal">// 03 skills</p>
     <h2 class="reveal">What I work with</h2>
+    <p class="section-sub reveal">Click any skill card to highlight matching roles in the experience timeline above.</p>
     <div class="skills">
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-cloud"/></svg></div><h3>Cloud</h3><p>Google Cloud (GCE, GKE, Cloud Run, Cloud SQL, VPC) and AWS (EC2, EKS, Lambda, S3)</p><div class="bar"><i data-w="92" data-tooltip="92% proficiency"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-gear"/></svg></div><h3>Infrastructure as code</h3><p>Terraform, Ansible, Helm, and version-controlled, reproducible environments</p><div class="bar"><i data-w="95" data-tooltip="95% proficiency"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><h3>Delivery</h3><p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p><div class="bar"><i data-w="90" data-tooltip="90% proficiency"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Security</h3><p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p><div class="bar"><i data-w="88" data-tooltip="88% proficiency"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><h3>Monitoring</h3><p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p><div class="bar"><i data-w="85" data-tooltip="85% proficiency"></i></div></div>
-      <div class="skill reveal"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><h3>AI-assisted DevOps</h3><p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p><div class="bar"><i data-w="90" data-tooltip="90% proficiency"></i></div></div>
+      <button type="button" class="skill reveal" data-skill="cloud" data-label="Cloud">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-cloud"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>Cloud</h3>
+        <p>Google Cloud (GCE, GKE, Cloud Run, Cloud SQL, VPC) and AWS (EC2, EKS, Lambda, S3)</p>
+        <div class="bar"><span class="bar-tip">92% proficiency</span><div class="bar-track"><i data-w="92"></i></div></div>
+      </button>
+      <button type="button" class="skill reveal" data-skill="iac" data-label="Infrastructure as code">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-gear"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>Infrastructure as code</h3>
+        <p>Terraform, Ansible, Helm, and version-controlled, reproducible environments</p>
+        <div class="bar"><span class="bar-tip">95% proficiency</span><div class="bar-track"><i data-w="95"></i></div></div>
+      </button>
+      <button type="button" class="skill reveal" data-skill="delivery" data-label="Delivery">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>Delivery</h3>
+        <p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p>
+        <div class="bar"><span class="bar-tip">90% proficiency</span><div class="bar-track"><i data-w="90"></i></div></div>
+      </button>
+      <button type="button" class="skill reveal" data-skill="security" data-label="Security">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>Security</h3>
+        <p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p>
+        <div class="bar"><span class="bar-tip">88% proficiency</span><div class="bar-track"><i data-w="88"></i></div></div>
+      </button>
+      <button type="button" class="skill reveal" data-skill="monitoring" data-label="Monitoring">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>Monitoring</h3>
+        <p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p>
+        <div class="bar"><span class="bar-tip">85% proficiency</span><div class="bar-track"><i data-w="85"></i></div></div>
+      </button>
+      <button type="button" class="skill reveal" data-skill="ai" data-label="AI-assisted DevOps">
+        <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><span class="skill-hint">filter jobs</span></div>
+        <h3>AI-assisted DevOps</h3>
+        <p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p>
+        <div class="bar"><span class="bar-tip">90% proficiency</span><div class="bar-track"><i data-w="90"></i></div></div>
+      </button>
     </div>
   </section>
 
   <section id="certifications">
-    <p class="kicker reveal">// 03 certifications</p>
+    <p class="kicker reveal">// 04 certifications</p>
     <h2 class="reveal">Credentials</h2>
 
-    <div class="cert-group reveal">
+    <div class="cert-filters reveal" role="group" aria-label="Filter certifications">
+      <button type="button" class="cert-pill active" data-filter="all">All (10)</button>
+      <button type="button" class="cert-pill" data-filter="gcp">Google Cloud (6)</button>
+      <button type="button" class="cert-pill" data-filter="ai">AI &amp; Agents (3)</button>
+      <button type="button" class="cert-pill" data-filter="security">Security (1)</button>
+    </div>
+
+    <div class="cert-group reveal" data-cat="gcp">
       <h3><svg class="ico"><use href="#i-cloud"/></svg>Google Cloud</h3>
       <div class="certs">
         <div class="cert"><span class="badge b-gcp"><svg viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M12 12 4 7.5M12 12l8-4.5M12 12v9"/></svg></span><div><strong>Professional Cloud Architect</strong><small>Google Cloud</small></div></div>
@@ -358,7 +589,7 @@ header.top .btn{margin-left:.5rem}
       </div>
     </div>
 
-    <div class="cert-group reveal">
+    <div class="cert-group reveal" data-cat="ai">
       <h3><svg class="ico"><use href="#i-spark"/></svg>Gemini Enterprise, Certified Partner Specialist</h3>
       <div class="certs">
         <div class="cert"><span class="badge b-gem"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span><div><strong>Gemini Enterprise Deployment</strong><small>Partner Specialist</small></div></div>
@@ -366,14 +597,14 @@ header.top .btn{margin-left:.5rem}
       </div>
     </div>
 
-    <div class="cert-group reveal">
+    <div class="cert-group reveal" data-cat="ai">
       <h3><svg class="ico"><use href="#i-spark"/></svg>Anthropic</h3>
       <div class="certs">
         <div class="cert"><span class="badge b-claude"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div><strong>Claude Certified Developer – Foundations</strong><small>Anthropic</small></div></div>
       </div>
     </div>
 
-    <div class="cert-group reveal">
+    <div class="cert-group reveal" data-cat="security">
       <h3><svg class="ico"><use href="#i-lock"/></svg>HashiCorp</h3>
       <div class="certs">
         <div class="cert"><span class="badge b-hc"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><strong>Certified: Vault Associate</strong><small>HashiCorp</small></div></div>
@@ -382,7 +613,7 @@ header.top .btn{margin-left:.5rem}
   </section>
 
   <section>
-    <p class="kicker reveal">// 04 education</p>
+    <p class="kicker reveal">// 05 education</p>
     <h2 class="reveal">Education</h2>
     <div class="edu reveal">
       <svg class="ico"><use href="#i-book"/></svg>
@@ -391,12 +622,13 @@ header.top .btn{margin-left:.5rem}
   </section>
 
   <section id="contact" class="contact">
-    <p class="kicker reveal">// 05 contact</p>
+    <p class="kicker reveal">// 06 contact</p>
     <h2 class="reveal">Let's build something reliable</h2>
     <p class="reveal">Open to senior cloud, DevOps and platform roles, including remote work.</p>
     <p class="reveal"><a class="mail" href="mailto:bibinsabu@gmail.com">bibinsabu@gmail.com</a></p>
     <div class="links reveal">
       <a class="btn" href="mailto:bibinsabu@gmail.com"><svg class="ico"><use href="#i-mail"/></svg>Email me</a>
+      <button class="btn ghost" type="button" id="copyEmailBtn"><svg class="ico"><use href="#i-copy"/></svg>Copy email</button>
       <a class="btn ghost" href="https://in.linkedin.com/in/bibin-sabu" rel="noopener"><svg class="ico"><use href="#i-link"/></svg>LinkedIn</a>
     </div>
   </section>
@@ -404,24 +636,74 @@ header.top .btn{margin-left:.5rem}
   <footer><span>© Bibin Sabu</span><span>built with care, on GCP</span></footer>
 </div>
 
+<div class="cli-backdrop" id="cliBackdrop" aria-hidden="true">
+  <div class="cli-modal" role="dialog" aria-modal="true" aria-labelledby="cliTitle">
+    <div class="cli-head">
+      <div class="cli-dots"><i></i><i></i><i></i><span id="cliTitle" style="margin-left:.5rem">bibin@cloud-shell:~</span></div>
+      <button type="button" class="cli-close" id="closeCli">esc</button>
+    </div>
+    <div class="cli-body" id="cliOutput">
+      <div class="cli-line out">Welcome to Bibin's interactive cloud shell. Type a command or click one below.</div>
+    </div>
+    <div class="cli-chips">
+      <button type="button" data-cmd="whoami">whoami</button>
+      <button type="button" data-cmd="terraform plan">terraform plan</button>
+      <button type="button" data-cmd="gcp --certs">gcp --certs</button>
+      <button type="button" data-cmd="arch">arch</button>
+      <button type="button" data-cmd="contact --copy">contact --copy</button>
+      <button type="button" data-cmd="theme">theme</button>
+      <button type="button" data-cmd="help">help</button>
+    </div>
+    <form class="cli-input-row" id="cliForm">
+      <span>$</span>
+      <input type="text" id="cliInput" placeholder="type a command (e.g. help)" autocomplete="off" spellcheck="false">
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
 
-  // typing role animation
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2400);
+  }
+
+  function copyEmail(){
+    var email = 'bibinsabu@gmail.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){ showToast('Copied ' + email); }, function(){ showToast(email); });
+    } else {
+      showToast(email);
+    }
+  }
+
+  // typing role animation with natural pause at full word
   var roles = ['GCP Cloud Platform Engineer','Terraform builder','GKE operator','Pipeline automation engineer','Gemini Enterprise partner'];
   var el = document.getElementById('typed');
   if (el && !reduce) {
-    var r = 0, c = roles[0].length, del = true;
+    var r = 0, c = roles[0].length, del = true, pauseUntil = Date.now() + 1600;
     el.textContent = roles[0];
     setInterval(function(){
+      if (Date.now() < pauseUntil) return;
       var word = roles[r];
-      if (del) { c--; if (c <= 0) { del = false; r = (r + 1) % roles.length; } }
-      else { c++; if (c >= roles[r].length) { del = true; setTimeout(function(){}, 0); } }
-      word = roles[r];
-      el.textContent = word.slice(0, c);
-    }, 70);
+      if (del) {
+        c--;
+        if (c <= 0) { del = false; r = (r + 1) % roles.length; pauseUntil = Date.now() + 250; }
+      } else {
+        c++;
+        if (c >= word.length) { del = true; pauseUntil = Date.now() + 1600; }
+      }
+      el.textContent = roles[r].slice(0, c);
+    }, 65);
   }
 
   // counters
@@ -440,8 +722,8 @@ header.top .btn{margin-left:.5rem}
       t.classList.add('in');
       t.querySelectorAll && t.querySelectorAll('[data-count]').forEach(countUp);
       if (t.matches && t.matches('[data-count]')) countUp(t);
-      t.querySelectorAll && t.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
-      if (t.classList.contains('skill')) { var b = t.querySelector('.bar i'); if (b) b.style.width = b.getAttribute('data-w') + '%'; }
+      t.querySelectorAll && t.querySelectorAll('.bar-track i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+      if (t.classList.contains('skill')) { var b = t.querySelector('.bar-track i'); if (b) b.style.width = b.getAttribute('data-w') + '%'; }
       if (t.id === 'timeline') t.style.setProperty('--prog', 1);
       io.unobserve(t);
     });
@@ -453,16 +735,21 @@ header.top .btn{margin-left:.5rem}
   var tl = document.getElementById('timeline');
   if (tl && io) io.observe(tl);
   document.querySelectorAll('.stat b').forEach(function(b){ if (!io) countUp(b); });
-  if (!io) document.querySelectorAll('.bar i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+  if (!io) document.querySelectorAll('.bar-track i').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
 
-  // hero network background (pauses when off screen; static for reduced motion)
+  // hero interactive network background (mouse reactive + edge pulses)
   (function(){
     var c = document.getElementById('net');
     if (!c || !c.getContext) return;
-    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, nodes = [], running = false, raf = 0;
+    var ctx = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0, nodes = [], pulses = [], running = false, raf = 0;
+    var mouse = { x: -9999, y: -9999, active: false };
+    var hero = c.parentElement;
+
     function accent(){ return getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#0B7A65'; }
+    function accent2(){ return getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim() || '#2A5BD7'; }
+
     function size(){
-      var r = c.parentElement.getBoundingClientRect();
+      var r = hero.getBoundingClientRect();
       W = r.width; H = r.height;
       c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
       c.style.width = W + 'px'; c.style.height = H + 'px';
@@ -470,15 +757,35 @@ header.top .btn{margin-left:.5rem}
       var n = Math.max(18, Math.min(60, Math.floor(W * H / 18000)));
       nodes = [];
       for (var i = 0; i < n; i++) nodes.push({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.3, vy: (Math.random()-.5)*.3 });
+      pulses = [];
     }
+
+    if (!reduce && hero) {
+      hero.addEventListener('mousemove', function(ev){
+        var r = hero.getBoundingClientRect();
+        mouse.x = ev.clientX - r.left;
+        mouse.y = ev.clientY - r.top;
+        mouse.active = true;
+      });
+      hero.addEventListener('mouseleave', function(){ mouse.active = false; });
+    }
+
     function frame(){
       ctx.clearRect(0, 0, W, H);
-      var a = accent(), i, j, p, q, dx, dy, d;
+      var a = accent(), a2 = accent2(), i, j, p, q, dx, dy, d;
       if (!reduce) {
         for (i = 0; i < nodes.length; i++) {
           p = nodes[i]; p.x += p.vx; p.y += p.vy;
           if (p.x < 0 || p.x > W) p.vx *= -1;
           if (p.y < 0 || p.y > H) p.vy *= -1;
+        }
+        if (pulses.length < 4 && Math.random() < 0.04 && nodes.length > 1) {
+          var aIdx = Math.floor(Math.random() * nodes.length);
+          for (j = 0; j < nodes.length; j++) {
+            if (j === aIdx) continue;
+            dx = nodes[aIdx].x - nodes[j].x; dy = nodes[aIdx].y - nodes[j].y;
+            if (dx*dx + dy*dy < 140*140) { pulses.push({ from: nodes[aIdx], to: nodes[j], t: 0 }); break; }
+          }
         }
       }
       ctx.strokeStyle = a; ctx.lineWidth = 1;
@@ -486,8 +793,27 @@ header.top .btn{margin-left:.5rem}
         p = nodes[i]; q = nodes[j]; dx = p.x - q.x; dy = p.y - q.y; d = Math.sqrt(dx*dx + dy*dy);
         if (d < 140) { ctx.globalAlpha = (1 - d/140) * .32; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
       }
+      if (mouse.active && !reduce) {
+        ctx.strokeStyle = a2;
+        for (i = 0; i < nodes.length; i++) {
+          p = nodes[i]; dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx*dx + dy*dy);
+          if (d < 165) { ctx.globalAlpha = (1 - d/165) * .45; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        }
+      }
       ctx.globalAlpha = .75; ctx.fillStyle = a;
       for (i = 0; i < nodes.length; i++) { p = nodes[i]; ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI*2); ctx.fill(); }
+      if (!reduce && pulses.length) {
+        ctx.fillStyle = a2;
+        for (i = pulses.length - 1; i >= 0; i--) {
+          var pl = pulses[i];
+          pl.t += 0.035;
+          if (pl.t >= 1) { pulses.splice(i, 1); continue; }
+          var px = pl.from.x + (pl.to.x - pl.from.x) * pl.t;
+          var py = pl.from.y + (pl.to.y - pl.from.y) * pl.t;
+          ctx.globalAlpha = Math.sin(pl.t * Math.PI) * 0.9;
+          ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI*2); ctx.fill();
+        }
+      }
       ctx.globalAlpha = 1;
       if (running && !reduce) raf = requestAnimationFrame(frame);
     }
@@ -513,11 +839,11 @@ header.top .btn{margin-left:.5rem}
   }
 
   // theme toggle functionality
+  var applyThemeFn;
   (function(){
     var html = document.documentElement;
     var themeToggle = document.getElementById('themeToggle');
     if (!themeToggle) return;
-
     var sunIcon = themeToggle.querySelector('.sun');
     var moonIcon = themeToggle.querySelector('.moon');
     var label = themeToggle.querySelector('.theme-label');
@@ -532,15 +858,165 @@ header.top .btn{margin-left:.5rem}
       themeToggle.setAttribute('aria-label', action);
       themeToggle.setAttribute('title', action);
     }
+    applyThemeFn = function(){
+      var nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', nextTheme);
+      applyTheme(nextTheme);
+      return nextTheme;
+    };
 
     var savedTheme = localStorage.getItem('theme');
     var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     applyTheme(savedTheme || systemTheme);
 
-    themeToggle.addEventListener('click', function(){
-      var nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('theme', nextTheme);
-      applyTheme(nextTheme);
+    themeToggle.addEventListener('click', applyThemeFn);
+  })();
+
+  // interactive skill-to-timeline filter
+  (function(){
+    var skills = document.querySelectorAll('.skill[data-skill]');
+    var jobs = document.querySelectorAll('#timeline .job');
+    var banner = document.getElementById('expFilterBanner');
+    var bannerText = document.getElementById('expFilterText');
+    var clearBtn = document.getElementById('clearExpFilter');
+    var activeSkill = null;
+
+    function setFilter(key, label){
+      if (activeSkill === key) { clearFilter(); return; }
+      activeSkill = key;
+      skills.forEach(function(s){ s.classList.toggle('active', s.getAttribute('data-skill') === key); });
+      var count = 0;
+      jobs.forEach(function(j){
+        var list = (j.getAttribute('data-skills') || '').split(',');
+        var match = list.indexOf(key) !== -1;
+        j.classList.toggle('highlighted', match);
+        j.classList.toggle('dimmed', !match);
+        if (match) count++;
+      });
+      if (banner && bannerText) {
+        bannerText.textContent = 'Highlighting ' + count + ' role' + (count === 1 ? '' : 's') + ' using: ' + label;
+        banner.classList.add('active');
+      }
+      var exp = document.getElementById('experience');
+      if (exp) exp.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    function clearFilter(){
+      activeSkill = null;
+      skills.forEach(function(s){ s.classList.remove('active'); });
+      jobs.forEach(function(j){ j.classList.remove('highlighted', 'dimmed'); });
+      if (banner) banner.classList.remove('active');
+    }
+
+    skills.forEach(function(s){
+      s.addEventListener('click', function(){
+        setFilter(s.getAttribute('data-skill'), s.getAttribute('data-label'));
+      });
+    });
+    if (clearBtn) clearBtn.addEventListener('click', clearFilter);
+  })();
+
+  // certification category filter
+  (function(){
+    var pills = document.querySelectorAll('.cert-pill');
+    var groups = document.querySelectorAll('.cert-group[data-cat]');
+    pills.forEach(function(p){
+      p.addEventListener('click', function(){
+        var f = p.getAttribute('data-filter');
+        pills.forEach(function(x){ x.classList.toggle('active', x === p); });
+        groups.forEach(function(g){
+          var show = f === 'all' || g.getAttribute('data-cat') === f;
+          g.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+
+  // copy email button
+  var copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) copyBtn.addEventListener('click', copyEmail);
+
+  // interactive CLI / command palette
+  (function(){
+    var backdrop = document.getElementById('cliBackdrop');
+    var openBtn = document.getElementById('openCli');
+    var heroBtn = document.getElementById('heroCliBtn');
+    var closeBtn = document.getElementById('closeCli');
+    var form = document.getElementById('cliForm');
+    var input = document.getElementById('cliInput');
+    var output = document.getElementById('cliOutput');
+    if (!backdrop || !form || !input || !output) return;
+
+    function appendLine(text, cls){
+      var d = document.createElement('div');
+      d.className = 'cli-line ' + (cls || 'out');
+      d.textContent = text;
+      output.appendChild(d);
+      output.scrollTop = output.scrollHeight;
+    }
+
+    function openModal(){
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      setTimeout(function(){ input.focus(); }, 20);
+    }
+    function closeModal(){
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    function runCmd(raw){
+      var cmd = (raw || '').trim().toLowerCase();
+      if (!cmd) return;
+      appendLine('$ ' + raw.trim(), 'cmd');
+      if (cmd === 'help') {
+        appendLine('Available commands: whoami, terraform plan, gcp --certs, arch, contact --copy, theme, clear');
+      } else if (cmd === 'whoami') {
+        appendLine('Bibin Sabu — GCP Cloud Platform Engineer (14 yrs experience). Landing zones, Terraform, GKE, CI/CD & AI-assisted DevOps.');
+      } else if (cmd === 'terraform plan') {
+        appendLine('Plan: 14 years experience, 10 certifications, 2 clouds (GCP & AWS), 0 drift detected.');
+      } else if (cmd === 'gcp --certs') {
+        appendLine('6 Google Cloud certs (Architect, Network, Security, DevOps, ACE, Data) + 2 Gemini Enterprise + Claude + Vault. Jumping to #certifications...');
+        closeModal();
+        var elC = document.getElementById('certifications');
+        if (elC) elC.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      } else if (cmd === 'arch') {
+        appendLine('Jumping to Reference Architectures (#architectures)...');
+        closeModal();
+        var elA = document.getElementById('architectures');
+        if (elA) elA.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      } else if (cmd === 'contact --copy') {
+        copyEmail();
+        appendLine('Copied bibinsabu@gmail.com to clipboard.');
+      } else if (cmd === 'theme') {
+        var next = applyThemeFn ? applyThemeFn() : 'toggled';
+        appendLine('Theme switched to ' + next + ' mode.');
+      } else if (cmd === 'clear') {
+        output.innerHTML = '';
+      } else {
+        appendLine('Command not found: ' + cmd + '. Try "help".');
+      }
+    }
+
+    if (openBtn) openBtn.addEventListener('click', openModal);
+    if (heroBtn) heroBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', function(e){ if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', function(e){
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        backdrop.classList.contains('open') ? closeModal() : openModal();
+      } else if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+        closeModal();
+      }
+    });
+    document.querySelectorAll('.cli-chips button').forEach(function(b){
+      b.addEventListener('click', function(){ runCmd(b.getAttribute('data-cmd')); input.focus(); });
+    });
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      runCmd(input.value);
+      input.value = '';
     });
   })();
 })();
