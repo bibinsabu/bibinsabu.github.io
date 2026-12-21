@@ -156,6 +156,56 @@ header.top .btn{margin-left:.5rem}
 
 /* ============ Dark Mode Toggle ============ */
 :root { color-scheme: light dark; }
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+  min-width: 5.4rem;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: 0 .85rem;
+  font: 600 .82rem/1 var(--body);
+  box-shadow: 0 6px 20px rgba(15,27,42,.12);
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.theme-toggle .sun,
+.theme-toggle .moon {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.theme-label { white-space: nowrap; }
+@media (max-width:52rem) {
+  .theme-toggle { top: .75rem; right: .75rem; min-width: 2.75rem; width: 2.75rem; padding: 0; }
+  .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -186,9 +236,10 @@ header.top .btn{margin-left:.5rem}
       <a href="#contact">contact</a>
     </nav>
     <a class="btn ghost small resume" href="assets/Bibin_Sabu_Resume.pdf" download>Download resume</a>
-    <button class="theme-toggle" aria-label="Toggle dark mode" onclick="toggleTheme()" id="themeToggle">
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" id="themeToggle">
       <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-      <svg class="moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M12 2L15 8h-4l-3 9l11 2v2H9v-2L12 2z"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <span class="theme-label">Dark</span>
     </button>
   </header>
 
@@ -465,38 +516,32 @@ header.top .btn{margin-left:.5rem}
   (function(){
     var html = document.documentElement;
     var themeToggle = document.getElementById('themeToggle');
-    var sunIcon, moonIcon;
+    if (!themeToggle) return;
 
-    if (themeToggle) {
-      sunIcon = themeToggle.querySelector('.sun');
-      moonIcon = themeToggle.querySelector('.moon');
+    var sunIcon = themeToggle.querySelector('.sun');
+    var moonIcon = themeToggle.querySelector('.moon');
+    var label = themeToggle.querySelector('.theme-label');
 
-      function toggleTheme(){
-        var isDark = html.getAttribute('data-theme') === 'dark';
-        html.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        localStorage.setItem('theme', isDark ? 'light' : 'dark');
-        if (sunIcon && moonIcon) {
-          sunIcon.style.display = isDark ? 'none' : 'block';
-          moonIcon.style.display = isDark ? 'block' : 'none';
-        }
-      }
-
-      // Initialize on load
-      toggleTheme();
-
-      // Click handler
-      themeToggle.addEventListener('click', toggleTheme);
+    function applyTheme(theme){
+      var isDark = theme === 'dark';
+      html.setAttribute('data-theme', theme);
+      sunIcon.style.display = isDark ? 'block' : 'none';
+      moonIcon.style.display = isDark ? 'none' : 'block';
+      label.textContent = isDark ? 'Light' : 'Dark';
+      var action = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      themeToggle.setAttribute('aria-label', action);
+      themeToggle.setAttribute('title', action);
     }
 
-    // Check for saved theme preference on page load
     var savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      html.setAttribute('data-theme', savedTheme);
-      if (sunIcon && moonIcon) {
-        sunIcon.style.display = savedTheme === 'dark' ? 'none' : 'block';
-        moonIcon.style.display = savedTheme === 'dark' ? 'block' : 'none';
-      }
-    }
+    var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    applyTheme(savedTheme || systemTheme);
+
+    themeToggle.addEventListener('click', function(){
+      var nextTheme = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', nextTheme);
+      applyTheme(nextTheme);
+    });
   })();
 })();
 </script>
