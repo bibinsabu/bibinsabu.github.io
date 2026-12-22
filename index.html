@@ -275,15 +275,6 @@ h2{font:700 clamp(1.7rem,3.8vw,2.3rem)/1.15 var(--head);letter-spacing:-0.02em;m
 .bar{position:relative;margin-top:auto;padding-top:.95rem}
 .bar-track{position:relative;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
-.bar-tip{
-  position:absolute;bottom:calc(100% - 2px);right:0;
-  padding:.3rem .65rem;background:var(--ink);color:var(--surface);
-  font-family:var(--mono);font-size:.73rem;border-radius:.4rem;white-space:nowrap;
-  opacity:0;visibility:hidden;transform:translateY(4px);
-  transition:opacity .2s ease,transform .2s ease;z-index:10;
-  box-shadow:0 4px 12px rgba(0,0,0,.18);pointer-events:none;
-}
-.skill:hover .bar-tip,.skill:focus-visible .bar-tip{opacity:1;visibility:visible;transform:translateY(0)}
 
 /* certifications + filter pills */
 .cert-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.75rem}
@@ -681,7 +672,7 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
             <span style="margin-left:.35rem">GKE + Cloud Run workloads healthy · Multi-region</span>
           </div>
         </div>
-        <div class="bar"><span class="bar-tip">92% proficiency</span><div class="bar-track"><i data-w="92"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="92"></i></div></div>
       </button>
 
       <button type="button" class="skill bento-wide reveal spotlight" data-skill="iac" data-label="Infrastructure as code">
@@ -691,35 +682,35 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
         <div class="bento-vis">
           <code>terraform apply -auto-approve # 0 drift across landing zones</code>
         </div>
-        <div class="bar"><span class="bar-tip">95% proficiency</span><div class="bar-track"><i data-w="95"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="95"></i></div></div>
       </button>
 
       <button type="button" class="skill reveal spotlight" data-skill="delivery" data-label="Delivery">
         <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-pipe"/></svg></div><span class="skill-hint">filter jobs</span></div>
         <h3>Delivery</h3>
         <p>Jenkins, GitLab CI, GitHub Actions, TeamCity, Octopus Deploy, Artifactory</p>
-        <div class="bar"><span class="bar-tip">90% proficiency</span><div class="bar-track"><i data-w="90"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="90"></i></div></div>
       </button>
 
       <button type="button" class="skill reveal spotlight" data-skill="security" data-label="Security">
         <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-lock"/></svg></div><span class="skill-hint">filter jobs</span></div>
         <h3>Security</h3>
         <p>HashiCorp Vault, Secret Manager, Cloud Armor, VPC Service Controls, SonarQube, Fortify</p>
-        <div class="bar"><span class="bar-tip">88% proficiency</span><div class="bar-track"><i data-w="88"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="88"></i></div></div>
       </button>
 
       <button type="button" class="skill reveal spotlight" data-skill="monitoring" data-label="Monitoring">
         <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-chart"/></svg></div><span class="skill-hint">filter jobs</span></div>
         <h3>Monitoring</h3>
         <p>Grafana, Kibana, AppDynamics, Splunk, New Relic, Nagios</p>
-        <div class="bar"><span class="bar-tip">85% proficiency</span><div class="bar-track"><i data-w="85"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="85"></i></div></div>
       </button>
 
       <button type="button" class="skill reveal spotlight" data-skill="ai" data-label="AI-assisted DevOps">
         <div class="skill-head"><div class="ico-wrap"><svg class="ico"><use href="#i-spark"/></svg></div><span class="skill-hint">filter jobs</span></div>
         <h3>AI-assisted DevOps</h3>
         <p>GitHub Copilot, Claude, and Gemini Enterprise for IaC drafting, scripting and troubleshooting</p>
-        <div class="bar"><span class="bar-tip">90% proficiency</span><div class="bar-track"><i data-w="90"></i></div></div>
+        <div class="bar"><div class="bar-track"><i data-w="90"></i></div></div>
       </button>
     </div>
   </section>
