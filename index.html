@@ -782,7 +782,7 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
     </div>
   </section>
 
-  <footer><span>© Bibin Sabu</span><span>built with care, on GCP</span></footer>
+  <footer><span>© Bibin Sabu</span><span id="visitCount" hidden>unique visits: <b id="visitNum" style="color:var(--ink)"></b></span><span>built with care, on GCP</span></footer>
 </div>
 
 <!-- Interactive CLI Modal -->
@@ -1370,6 +1370,26 @@ footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute
       runCmd(input.value);
       input.value = '';
     });
+  })();
+
+  // unique page visits counter (1 increment per browser via localStorage + Abacus)
+  (function(){
+    var wrap = document.getElementById('visitCount');
+    var num = document.getElementById('visitNum');
+    if (!wrap || !num || !window.fetch) return;
+    var key = 'bibinsabu_unique_visit';
+    var seen = false;
+    try { seen = localStorage.getItem(key) === '1'; } catch (e) {}
+    var mode = seen ? 'get' : 'hit';
+    fetch('https://abacus.jasoncameron.dev/' + mode + '/bibinsabu.github.io/unique-visits')
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data || typeof data.value !== 'number') return;
+        if (!seen) { try { localStorage.setItem(key, '1'); } catch (e) {} }
+        num.textContent = data.value.toLocaleString();
+        wrap.hidden = false;
+      })
+      .catch(function(){});
   })();
 })();
 </script>
